@@ -1,0 +1,123 @@
+{% extends 'calendario/base.html' %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block conteudo %}
+
+<div class="container mt-4 mb-5">
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">
+                <i class="fas fa-calendar-plus"></i>
+                Novo Evento
+            </h4>
+        </div>
+
+    <div class="card-body p-4">
+
+            <form method="POST" enctype="multipart/form-data" class="row">
+                {% csrf_token %}
+
+                <div class="col-12 col-md-2 mb-3">
+                    <label class="form-label fw-semibold">
+                        <i class="fas fa-calendar-day text-success"></i>
+                        Data
+                    </label>
+                    {% render_field form1.data_evento type='date' class='form-control' %}
+                </div>
+
+                <div class="col-12 col-md-7 mb-3">
+                    <label class="form-label fw-semibold">
+                        <i class="fas fa-heading text-success"></i>
+                        Nome do Evento
+                    </label>
+                    {% render_field form1.nome_evento class='form-control' placeholder='Ex.: Semana Acadêmica' %}
+                </div>
+
+                <div class="col-12 col-md-3 mb-3">
+                    <label class="form-label fw-semibold">
+                        <i class="fas fa-tag text-success"></i>
+                        Tipo de Evento
+                    </label>
+                    {% render_field form1.id_tipo class='form-select' %}
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check-circle"></i>
+                        Salvar Evento
+                    </button>
+
+                    <a href="{% url 'calendario' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Voltar
+                    </a>
+
+                    <button type="reset" class="btn btn-outline-danger">
+                        <i class="fas fa-eraser"></i>
+                        Limpar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 h-100">
+
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">
+                <i class="fas fa-calendar-alt"></i>
+                Eventos Cadastrados
+            </h4>
+        </div>
+
+    <div class="card-body p-4">
+
+            <div class="row">
+                {% for evento in eventos %}
+                    <div class="col-sm-12 col-md-6 col-lg-3 mb-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-secondary">
+                                    {{ evento.nome_evento }}
+                                </h5>
+
+                                <p class="mb-2">
+                                    <i class="fas fa-calendar-day text-success"></i>
+                                    {{ evento.data_evento }}
+                                </p>
+
+                                <p class="mb-3">
+                                    <i class="fas fa-tag text-success"></i>
+                                    {{ evento.id_tipo }}
+                                </p>
+
+                                <a href="{% url 'editar_evento' evento.id_evento %}" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-pen"></i>
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'delete_evento' evento.id_evento %}" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                    Excluir
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="alert alert-info">
+                            <i class="fas fa-circle-info"></i>
+                            Nenhum evento cadastrado.
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock conteudo %}

@@ -1,0 +1,130 @@
+/* ==========================================================
+   IDENTIDADE VISUAL IFTO
+========================================================== */
+
+:root{
+    --ifto-verde:#198754;
+    --ifto-verde-escuro:#0B5D3B;
+    --ifto-cinza:#34495e;
+    --ifto-fundo:#f5f7fa;
+}
+
+body{
+    background: var(--ifto-fundo);
+}
+
+
+/* ==========================================================
+   NAVBAR
+========================================================== */
+
+#mainNav{
+    background-color: var(--ifto-verde-escuro) !important;
+    border-bottom:8px solid var(--ifto-verde);
+}
+
+.logo-ifto{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+}
+
+.navbar-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#d8d8d8;
+}
+
+.navbar-brand h5{
+    margin:0;
+    font-size:1.25rem;
+    font-weight:700;
+    color:white;
+}
+
+.navbar-brand small{
+    font-size:.75rem;
+    letter-spacing:.5px;
+    color:#d8d8d8;
+}
+
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+.card{
+    border-radius:12px;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 .5rem 1rem rgba(0,0,0,.15);
+}
+
+.card-title{
+    color:var(--ifto-verde-escuro);
+    font-weight:700;
+    font-size:1.3rem;
+}
+
+.card-body p{
+    margin-bottom:8px;
+}
+
+/* ==========================================================
+   BOTÕES
+========================================================== */
+
+.btn-success{
+    background:var(--ifto-verde);
+    border-color:var(--ifto-verde);
+}
+
+.btn-success:hover{
+    background:var(--ifto-verde-escuro);
+    border-color:var(--ifto-verde-escuro);
+}
+
+.btn-warning{
+    color:black;
+    font-weight:600;
+}
+
+.btn-danger{
+    font-weight:600;
+}
+
+
+/* ==========================================================
+   RODAPÉ
+========================================================== */
+
+.footer{
+    background-color: var(--ifto-verde-escuro);
+    color: white;
+    padding-top:35px;
+    padding-bottom:25px;
+    border-top:8px solid var(--ifto-verde);
+}
+
+.footer h4{
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.footer p{
+    color:white;
+    font-size:.9rem;
+    line-height:1.5;
+}
+
+.copyright{
+    background-color: var(--ifto-verde);
+    color:white;
+    font-size:.8rem;
+}

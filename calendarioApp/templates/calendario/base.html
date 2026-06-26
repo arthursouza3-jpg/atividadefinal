@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    <meta name="description" content="Sistema de Calendário Acadêmico do IFTO"/>
+    <meta name="author" content="Arthur Ferreira de Souza"/>
+    <title>Sistema de Calendário Acadêmico | IFTO</title>
+
+    <link rel="icon" type="image/x-icon" href="/static/assets/favicon.ico"/>
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css"/>
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css"/>
+
+    <link href="/static/css/styles.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/static/css/meu.css">
+</head>
+
+<body id="page-top">
+
+<nav class="navbar navbar-expand-lg bg-secondary text-uppercase" id="mainNav">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'calendario' %}"> <img src="{% static 'assets/img/ifto.png' %}" alt="IFTO" class="logo-ifto">
+            <div>
+                <h5 class="mb-0">Sistema de Calendário Acadêmico</h5>
+                <small>IFTO • Campus Araguatins</small>
+            </div>
+        </a>
+
+        <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive"
+                aria-expanded="false" aria-label="Toggle navigation">
+            Menu
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded" href="{% url 'calendario' %}">
+                        <i class="fas fa-house"></i> Início
+                    </a>
+                </li>
+
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded" href="{% url 'new_evento' %}">
+                        <i class="fas fa-calendar-plus"></i> Novo Evento
+                    </a>
+                </li>
+
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded" href="{% url 'index' %}">
+                        <i class="fas fa-tags"></i> Tipo Evento
+                    </a>
+                </li>
+
+                <li class="nav-item mx-0 mx-lg-1">
+                    <a class="nav-link py-3 px-0 px-lg-3 rounded" href="#sobre">
+                        <i class="fas fa-user"></i> Desenvolvedor
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% block conteudo %}
+    {% endblock conteudo %}
+</div>
+
+<footer class="footer text-center" id="sobre">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-4 mb-5 mb-lg-0">
+                <h4 class="text-uppercase mb-4">Instituição</h4>
+                <p class="lead mb-0">
+                    Instituto Federal de Educação, Ciência e Tecnologia do Tocantins
+                    <br/>
+                    Campus Araguatins
+                    <br/>
+                    Licenciatura em Computação
+                </p>
+            </div>
+
+            <div class="col-lg-4 mb-5 mb-lg-0">
+                <h4 class="text-uppercase mb-4">Sistema</h4>
+                <p class="lead mb-0">
+                    Gerador de Calendário Acadêmico
+                    <br/>
+                    Django, Python e Bootstrap
+                </p>
+            </div>
+
+            <div class="col-lg-4">
+                <h4 class="text-uppercase mb-4">Desenvolvedor</h4>
+                <p class="lead mb-0">
+                    Arthur Ferreira de Souza
+                    <br/>
+                    Projeto acadêmico
+                </p>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<div class="copyright py-4 text-center text-white">
+    <div class="container">
+        <small>
+            Copyright &copy; 2026 - Arthur Ferreira de Souza | IFTO
+        </small>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
